@@ -1,36 +1,31 @@
 # BatteryShow
 
-极简、无感的 Windows 无线外设电量托盘工具（纯绿色单文件，仅分发安装包）。
+极简、无感的 Windows 10 / 11 原生任务栏无线外设电量监控工具。纯 Rust + Win32 原生实现，绿色单文件即开即用，无需安装任何运行库。
 
-> **[下载最新绿色版 `BatteryShow.exe`](https://github.com/YZK-mini/BatteryShow-Releases/releases/latest)** · 兼容 **Windows 10 / 11 (x64)** · 双击即用
+## 性能与体积
 
----
-
-## 占用表现
-
-| 指标 | 实测数据 |
-| :--- | :--- |
-| 程序体积 | **~680 KB**（单文件 `.exe`，零运行库依赖） |
-| 后台内存占用 | **< 3 MB** |
-| 静默 CPU 占用 | **~0%**（纯事件驱动，无后台空转定时器） |
-| 磁盘残留 | **0 文件**（放桌面运行不生成多余文件，配置存于 `%APPDATA%\BatteryShow`） |
-
----
+- **单文件体积**：`~870 KB`（零 Electron / WebView2 / .NET 依赖，桌面零残留）
+- **后台内存**：`< 3 MB`（内嵌 Windows SegmentHeap、禁 IME 注入、检查更新在独立短命子进程运行，主进程零网络 DLL 驻留）
+- **静默 CPU**：`~0%`（零打开 HID 拓扑缓存 + 全屏游戏分级降频 + 2.4G 键盘防写唤醒）
 
 ## 核心功能
 
-- **极简悬停浮窗**：任务栏单色自适应电池图标，鼠标移上即刻弹出纯文字卡片（一行一设备）；充电中显示 `⚡ XX%`，有线充满显示 `有线`，休眠/离线自动变灰保留上次电量。
-- **按需添加 & 真实型号识别**：首次启动为空列表，右键图标 → **添加设备** 仅列出本机实际接入的外设；主动向公版 2.4G 接收器查询真实型号（避免笼统显示 `2.4G Wireless Receiver` / `USB Receiver`），品牌名统一为英文。
-- **主流外设覆盖**：
-  - **2.4G / 有线键鼠**：Logitech、Razer、MCHOSE、AULA、VGN、VXE、ATK、Kysona、Pulsar、Scyrox、Lingbao、HATOR、AJAZZ、GANSS、Glorious、LAMZU、WLmouse 等（支持有线充电无缝切换、拔线去旧缓存及无线瞬态跳电防抖）；
-  - **通用蓝牙**：Windows 蓝牙 / BLE 键鼠、手柄与耳机音箱；
-  - **TWS 分体三显（左 / 右 / 盒 + 充电）**：Apple AirPods & Beats、Google Fast Pair、Samsung Galaxy Buds、HUAWEI FreeBuds / HONOR、Sony WF / WH、OPPO / OnePlus / realme。
-- **轻量实用**：支持 **低电量提醒**（多设备同时低电自动合并为一条通知）、**开机自启** 与右键 **检查更新** 原地绿色升级。
+- **极简任务栏体验**：支持「动态电量 / 纯简静态 / 极简数字」三种克制单色托盘图标（自动追踪最低电量或钉选主显）；鼠标悬停即显纯文字圆角卡片（带低电/充电微语义色与活跃时长续航预估 `约 XXh`），右键菜单适配 Win11 原生深浅色。
+- **无焦点常驻低电量卡片**：低于阈值时在右下角显示极简圆角提示卡片（绝不抢占游戏/输入焦点），手动点 `×` 或插线充电后自动收起。
+- **广泛原生协议覆盖（~95% 主流外设）**：
+  - **2.4G / 有线键鼠与一拖多接收器**：Logitech（Bolt / Unifying / Lightspeed 一拖多槽位拆分与实时型号识别）、Razer、SteelSeries、Corsair（Bragi SLIPSTREAM 多槽）、ASUS ROG（含 Omni 一拖二）、MCHOSE、AULA、VXE、ATK（含星闪 NearLink）、VGN、WOBKEY、Glorious、LAMZU、WLmouse、Pulsar、Rapoo、Attack Shark、AJAZZ、Apple Magic 键鼠触控板等；
+  - **无线耳机 & TWS 分体三显（`L / R / 盒`）**：Apple AirPods / Beats、Nothing / CMF、Sennheiser、Bose、Sony、Samsung Galaxy Buds、HUAWEI / HONOR、OPPO / OnePlus / realme、Google Fast Pair，以及 SteelSeries / Corsair / HyperX / Logitech G / ROG 游戏耳机；
+  - **游戏手柄**：PlayStation DualSense / DS4、Switch Pro / Joy-Con、Xbox Wireless Controller；
+  - **外置规则扩展**：支持 `rules.toml` 声明式扩展与右键「一键复制脱敏诊断报告」。
+- **安全原地更新**：支持开机自启（同步任务管理器启动状态）与一键检查更新（HTTPS 白名单 + 原生 SHA-256 校验 + 预检原地替换）。
 
----
+## 下载与安装
 
-## 快速使用
+### 方式一：直接下载绿色单文件（推荐）
+前往 [Releases 最新版本](https://github.com/YZK-mini/BatteryShow-Releases/releases/latest) 下载 **`BatteryShow.exe`**，双击运行后右键任务栏电池图标 → **「添加设备」** 即可。
 
-1. 前往 [Releases](https://github.com/YZK-mini/BatteryShow-Releases/releases/latest) 下载 `BatteryShow.exe`，放桌面或任意目录双击运行；
-2. 右键任务栏电池图标 → **添加设备**，选择当前已连接的外设；
-3. 鼠标悬停图标即可查看电量；有新版时右键 **检查更新** 自动原地更新。
+### 方式二：通过 Scoop 安装
+```powershell
+scoop bucket add batteryshow https://github.com/YZK-mini/BatteryShow-Releases
+scoop install batteryshow
+```
