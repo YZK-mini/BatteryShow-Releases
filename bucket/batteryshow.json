@@ -1,10 +1,10 @@
 {
-    "version": "0.5.0",
-    "description": "Ultra-lightweight native Windows tray battery monitor for wireless peripherals (~646 KB single exe, <1 MB RAM)",
-    "homepage": "https://github.com/YZK-mini/BatteryShow-Releases",
+    "version": "0.5.1",
+    "description": "Ultra-lightweight native Windows tray battery monitor for wireless peripherals",
+    "homepage": "https://github.com/YZK-mini/BatteryShow",
     "license": "MIT",
-    "url": "https://github.com/YZK-mini/BatteryShow-Releases/releases/download/v0.5.0/BatteryShow.exe",
-    "hash": "6372354fb1f8d454782339c2d9d181b9699b3bf1f04b3961c350452cbd07f71c",
+    "url": "https://github.com/YZK-mini/BatteryShow-Releases/releases/download/v0.5.1/BatteryShow.exe",
+    "hash": "2af51beafd0f2acdd6210ca4b6825e08eb73ba8b3f0d8a811ea02ce1dfa181f1",
     "bin": "BatteryShow.exe",
     "shortcuts": [
         [
@@ -12,7 +12,9 @@
             "BatteryShow"
         ]
     ],
-    "checkver": "github",
+    "checkver": {
+        "github": "https://github.com/YZK-mini/BatteryShow-Releases"
+    },
     "autoupdate": {
         "url": "https://github.com/YZK-mini/BatteryShow-Releases/releases/download/v$version/BatteryShow.exe",
         "hash": {
